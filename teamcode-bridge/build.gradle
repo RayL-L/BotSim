@@ -1,0 +1,32 @@
+plugins {
+    id 'java-library'
+}
+
+// Compiles the user's real FTC TeamCode directory directly in place — zero copies,
+// zero simulator imports. Depends ONLY on :ftc-sdk-sim so TeamCode can never depend
+// on simulator internals.
+File teamCodeSrcDir = rootProject.ext.resolveTeamCodeSrcDir()
+ext.teamCodeSrcDir = teamCodeSrcDir
+
+sourceSets {
+    main {
+        java {
+            if (teamCodeSrcDir != null && teamCodeSrcDir.isDirectory()) {
+                srcDirs = [teamCodeSrcDir]
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation project(':ftc-sdk-sim')
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    if (teamCodeSrcDir != null) {
+        systemProperty 'teamcode.dir', teamCodeSrcDir.absolutePath
+    }
+}

@@ -11,6 +11,7 @@ vr_physics-master/
 # ─── Build output ─────────────────────────────────────────────────────────────
 out/
 build/
+build.nosync/
 */build/
 */out/
 *.class
@@ -117,3 +118,5 @@ GEMINI.md
 .kiro/
 .amazonq/
 .github/copilot-instructions.md
+
+PROJECT_HANDOFF.md

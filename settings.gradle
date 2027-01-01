@@ -1,5 +1,6 @@
 rootProject.name = 'ftc-sim'
 
-include ':shared'
-include ':sim'
-include ':robot-code'
+include ':sim-core'
+include ':ftc-sdk-sim'
+include ':teamcode-bridge'
+include ':sim-ui-jfx'

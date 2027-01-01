@@ -1,0 +1,21 @@
+plugins {
+    id 'java-library'
+}
+
+// Drop-in desktop FTC SDK compatibility runtime.
+// Implements standard FTC SDK APIs (com.qualcomm.*, org.firstinspires.ftc.*,
+// RoadRunner-FTC, FTCLib, FtcDashboard, and lightweight Android/OpenCV shims)
+// backed by :sim-core's SimHAL so unchanged real TeamCode compiles & runs on desktop.
+dependencies {
+    api project(':sim-core')
+
+    // Matches 26-27-Darlington-5100-Robotics/TeamCode/build.gradle (RoadRunner 1.0.1 + Dashboard core 0.5.1)
+    api 'com.acmerobotics.roadrunner:core:1.0.1'
+    api 'com.acmerobotics.roadrunner:actions:1.0.1'
+    api 'com.acmerobotics.dashboard:core:0.5.1'
+    api 'org.apache.commons:commons-math3:3.6.1'
+    api 'org.slf4j:slf4j-api:1.7.36'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

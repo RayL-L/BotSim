@@ -1,0 +1,10 @@
+# Copy this file to local.properties and point teamcode.dir to your real FTC Android Studio
+# project root or its TeamCode/src/main/java folder.
+#
+# When set, the simulator compiles and runs your exact robot TeamCode files in place —
+# zero copying, zero manual edits to switch between Simulator and REV Control Hub.
+#
+# You can also choose a folder directly inside the simulator UI via "Change Folder...".
+#
+# Example:
+# teamcode.dir=/Users/you/Documents/26-27-Darlington-5100-Robotics/TeamCode/src/main/java

@@ -1,10 +1,59 @@
 allprojects {
+    // Keep Gradle build outputs in build.nosync so macOS iCloud Drive never syncs,
+    // stalls reads on, or creates "* 2.class" conflict files inside compiled outputs.
+    layout.buildDirectory = file("${rootDir}/build.nosync/${project.name}")
+
     repositories {
         mavenCentral()
         maven { url = 'https://maven.brott.dev/' } // RoadRunner + FTC Dashboard artifacts
     }
 }
 
+// Helper to resolve the external FTC TeamCode Java source directory from:
+//   1. -PteamcodeDir=...
+//   2. local.properties (teamcode.dir=...)
+// Returns null if not configured yet (fresh clone); the GUI lets users pick a folder via "Change Folder...".
+ext.resolveTeamCodeSrcDir = { ->
+    String raw = findProperty('teamcodeDir')?.toString()
+    if (!raw) {
+        File localPropsFile = rootProject.file('local.properties')
+        if (localPropsFile.exists()) {
+            Properties props = new Properties()
+            localPropsFile.withInputStream { props.load(it) }
+            raw = props.getProperty('teamcode.dir')
+        }
+    }
+    if (!raw || raw.trim().isEmpty()) {
+        return null
+    }
+    File base = new File(raw.trim()).isAbsolute() ? new File(raw.trim()) : rootProject.file(raw.trim())
+
+    // Allow pointing to the FTC project root, TeamCode/, or TeamCode/src/main/java
+    if (new File(base, 'TeamCode/src/main/java').isDirectory()) {
+        return new File(base, 'TeamCode/src/main/java').canonicalFile
+    }
+    if (new File(base, 'src/main/java').isDirectory()) {
+        return new File(base, 'src/main/java').canonicalFile
+    }
+    return base.canonicalFile
+}
+
 subprojects {
     apply plugin: 'java'
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        testLogging {
+            events 'passed', 'skipped', 'failed'
+        }
+    }
 }

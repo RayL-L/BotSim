@@ -1,0 +1,60 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+// Detect OS/Arch classifier so JavaFX resolves from Maven Central on macOS, Linux, and Windows.
+def osName = System.getProperty('os.name').toLowerCase()
+def osArch = System.getProperty('os.arch').toLowerCase()
+def jfxClassifier = 'linux'
+if (osName.contains('mac')) {
+    jfxClassifier = (osArch.contains('aarch64') || osArch.contains('arm')) ? 'mac-aarch64' : 'mac'
+} else if (osName.contains('win')) {
+    jfxClassifier = 'win'
+} else if (osArch.contains('aarch64') || osArch.contains('arm')) {
+    jfxClassifier = 'linux-aarch64'
+}
+
+def jfxVersion = '21.0.3'
+
+dependencies {
+    implementation project(':sim-core')
+    implementation project(':ftc-sdk-sim')
+    runtimeOnly project(':teamcode-bridge')
+
+    implementation "org.openjfx:javafx-base:${jfxVersion}:${jfxClassifier}"
+    implementation "org.openjfx:javafx-graphics:${jfxVersion}:${jfxClassifier}"
+    implementation "org.openjfx:javafx-controls:${jfxVersion}:${jfxClassifier}"
+    implementation "org.openjfx:javafx-fxml:${jfxVersion}:${jfxClassifier}"
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'org.darbots.sim.ui.SimApp'
+}
+
+tasks.named('run') {
+    File teamCodeDir = rootProject.ext.resolveTeamCodeSrcDir()
+    doFirst {
+        def jfxJars = configurations.runtimeClasspath.files
+            .findAll { it.name.startsWith('javafx-') && it.name.endsWith('.jar') }
+            .collect { it.absolutePath }
+            .join(File.pathSeparator)
+
+        def argsList = [
+            '--module-path', jfxJars,
+            '--add-modules', 'javafx.controls,javafx.fxml,javafx.graphics,javafx.base',
+            '--add-opens', 'javafx.graphics/com.sun.glass.ui=ALL-UNNAMED',
+            '--add-opens', 'javafx.graphics/com.sun.javafx.application=ALL-UNNAMED'
+        ]
+        if (teamCodeDir != null) {
+            argsList << "-Dteamcode.dir=${teamCodeDir.absolutePath}"
+        }
+        if (System.getProperty('sim.smokeTest') != null) {
+            argsList << "-Dsim.smokeTest=${System.getProperty('sim.smokeTest')}"
+        }
+        jvmArgs = argsList
+    }
+}

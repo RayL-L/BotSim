@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="borderPane" onKeyPressed="#handleKeyEvents" onKeyReleased="#handleKeyEvents"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.darbots.sim.ui.SimWindowController">
+
+    <right>
+        <VBox alignment="TOP_CENTER" spacing="6.0" prefWidth="290.0" BorderPane.alignment="TOP_CENTER">
+            <padding>
+                <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+            </padding>
+            <children>
+                <Label text="External TeamCode Source" style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblTeamCodePath" text="(not loaded)" maxWidth="270.0" ellipsisString="..."
+                       style="-fx-font-size: 11px;"/>
+                <HBox alignment="CENTER" spacing="8.0">
+                    <children>
+                        <Button fx:id="btnReloadTeamCode" text="Reload TeamCode" onAction="#handleReloadTeamCode"/>
+                        <Button fx:id="btnChooseTeamCode" text="Change Folder..." onAction="#handleChooseTeamCodeDir"/>
+                    </children>
+                </HBox>
+
+                <Separator/>
+
+                <Label text="OpModes (from TeamCode)" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbxOpModes" prefWidth="270.0" promptText="Select OpMode"/>
+
+                <Button fx:id="driverButton" alignment="CENTER" minWidth="110.0" text="INIT"
+                        onAction="#handleDriverButtonAction"
+                        style="-fx-font-weight: bold; -fx-font-size: 14px;">
+                    <VBox.margin>
+                        <Insets top="6.0" bottom="6.0"/>
+                    </VBox.margin>
+                </Button>
+
+                <Label fx:id="lblPoseReadout" text="Pose: (0.0, 0.0) in | 0.0°" style="-fx-font-size: 11px;"/>
+
+                <TextArea fx:id="txtTelemetry" editable="false" wrapText="true" prefHeight="250.0" prefWidth="270.0"
+                          style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+
+                <Separator/>
+
+                <Label text="Random Motor Error"/>
+                <Slider fx:id="sldRandomMotorError" blockIncrement="0.05" majorTickUnit="0.05" max="0.25" minorTickCount="0"/>
+                <Label text="Systematic Motor Error"/>
+                <Slider fx:id="sldSystematicMotorError" blockIncrement="0.02" majorTickUnit="0.02" max="0.1" minorTickCount="0"/>
+                <Label text="Motor Inertia"/>
+                <Slider fx:id="sldMotorInertia" blockIncrement="0.1" majorTickUnit="0.1" max="2.0" minorTickCount="0"/>
+
+                <Separator/>
+
+                <Label text="GP1: WASD Drive | Q/E Turn | B Stop&#10;GP2: Space Shoot | I Intake | O Rev | G/H Gate | Up/Down RPM"
+                       wrapText="true" style="-fx-font-size: 10.5px; -fx-text-fill: #444444;"/>
+            </children>
+        </VBox>
+    </right>
+
+    <left>
+        <VBox alignment="CENTER" prefWidth="140.0" spacing="6.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="10.0" right="8.0" bottom="10.0" left="8.0"/>
+            </padding>
+            <children>
+                <Label text="Camera" style="-fx-font-weight: bold;"/>
+                <GridPane fx:id="cameraGrid" hgap="5.0" vgap="5.0" alignment="CENTER">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="28.0"/>
+                        <ColumnConstraints minWidth="28.0"/>
+                        <ColumnConstraints minWidth="28.0"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="28.0"/>
+                        <RowConstraints minHeight="28.0"/>
+                        <RowConstraints minHeight="28.0"/>
+                    </rowConstraints>
+                    <children>
+                        <Button onAction="#handleCameraButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <Button onAction="#handleCameraButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Button onAction="#handleCameraButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                        <Button onAction="#handleCameraButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <Button onAction="#handleCameraButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: lightblue" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Button onAction="#handleCameraButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                        <Button onAction="#handleCameraButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <Button onAction="#handleCameraButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        <Button onAction="#handleCameraButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                    </children>
+                </GridPane>
+
+                <Label text="Lights" style="-fx-font-weight: bold;">
+                    <VBox.margin><Insets top="10.0"/></VBox.margin>
+                </Label>
+                <GridPane hgap="5.0" vgap="5.0" alignment="CENTER">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="28.0"/>
+                        <ColumnConstraints minWidth="28.0"/>
+                        <ColumnConstraints minWidth="28.0"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="28.0"/>
+                        <RowConstraints minHeight="28.0"/>
+                        <RowConstraints minHeight="28.0"/>
+                    </rowConstraints>
+                    <children>
+                        <Button onAction="#handleLightButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <Button onAction="#handleLightButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Button onAction="#handleLightButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                        <Button onAction="#handleLightButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <Button onAction="#handleLightButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Button onAction="#handleLightButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                        <Button onAction="#handleLightButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <Button onAction="#handleLightButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        <Button onAction="#handleLightButtonAction" prefHeight="26" prefWidth="26" style="-fx-background-color: darkgray" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                    </children>
+                </GridPane>
+
+                <Button fx:id="btnResetField" text="Reset Field" onAction="#handleResetFieldAction">
+                    <VBox.margin><Insets top="14.0"/></VBox.margin>
+                </Button>
+            </children>
+        </VBox>
+    </left>
+
+</BorderPane>

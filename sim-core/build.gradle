@@ -1,0 +1,25 @@
+plugins {
+    id 'java-library'
+}
+
+// Pure Java headless simulation engine: ODE4J physics, SimHAL, Robot/Field specs,
+// OpMode lifecycle runner, and hot-reloading TeamCode compiler. ZERO JavaFX dependency.
+sourceSets {
+    main {
+        java {
+            srcDirs = [
+                'src/main/java',
+                '../sim/vendor/ODE4J/src'
+            ]
+        }
+    }
+}
+
+dependencies {
+    api 'com.google.code.gson:gson:2.10.1'
+    implementation 'org.slf4j:slf4j-api:1.7.36'
+    runtimeOnly 'org.slf4j:slf4j-simple:1.7.36'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

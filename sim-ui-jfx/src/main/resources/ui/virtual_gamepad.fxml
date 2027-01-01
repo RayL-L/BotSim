@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<HBox alignment="CENTER" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.darbots.sim.ui.VirtualGamepadPane">
+    <padding>
+        <Insets top="4.0" right="10.0" bottom="4.0" left="10.0"/>
+    </padding>
+    <children>
+        <VBox alignment="CENTER" spacing="6.0">
+            <children>
+                <ToggleButton fx:id="toggleGp2" text="Target: GP1" prefWidth="95.0"/>
+                <Button fx:id="btnLB" onMouseExited="#handleGamePadButtonMouseEvent" onMousePressed="#handleGamePadButtonMouseEvent" onMouseReleased="#handleGamePadButtonMouseEvent" text="LB"/>
+                <Slider fx:id="sldLeft" blockIncrement="0.01" max="1.0" maxHeight="65.0" onMouseReleased="#handleTriggerMouseEvent" orientation="VERTICAL"/>
+            </children>
+        </VBox>
+
+        <GridPane alignment="CENTER" hgap="4.0" vgap="4.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="34.0"/>
+                <ColumnConstraints minWidth="34.0"/>
+                <ColumnConstraints minWidth="34.0"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="28.0"/>
+                <RowConstraints minHeight="28.0"/>
+                <RowConstraints minHeight="28.0"/>
+            </rowConstraints>
+            <children>
+                <Button fx:id="btnDU" onMouseExited="#handleGamePadButtonMouseEvent" onMousePressed="#handleGamePadButtonMouseEvent" onMouseReleased="#handleGamePadButtonMouseEvent" text="U" GridPane.columnIndex="1" GridPane.halignment="CENTER"/>
+                <Button fx:id="btnDL" onMouseExited="#handleGamePadButtonMouseEvent" onMousePressed="#handleGamePadButtonMouseEvent" onMouseReleased="#handleGamePadButtonMouseEvent" text="L" GridPane.rowIndex="1" GridPane.halignment="CENTER"/>
+                <Button fx:id="btnDR" onMouseExited="#handleGamePadButtonMouseEvent" onMousePressed="#handleGamePadButtonMouseEvent" onMouseReleased="#handleGamePadButtonMouseEvent" text="R" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.halignment="CENTER"/>
+                <Button fx:id="btnDD" onMouseExited="#handleGamePadButtonMouseEvent" onMousePressed="#handleGamePadButtonMouseEvent" onMouseReleased="#handleGamePadButtonMouseEvent" text="D" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.halignment="CENTER"/>
+            </children>
+        </GridPane>
+
+        <StackPane fx:id="joyStickLeftPane" alignment="TOP_LEFT" maxHeight="120.0" maxWidth="120.0" minHeight="120.0" minWidth="120.0"
+                   onMouseDragged="#handleJoystickMouseEvent" onMousePressed="#handleJoystickMouseEvent" onMouseReleased="#handleJoystickMouseEvent">
+            <children>
+                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#404040" height="120.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="3.0" width="120.0"/>
+                <Line endX="60.0" endY="120.0" startX="60.0" stroke="LIME" StackPane.alignment="CENTER"/>
+                <Line endX="120.0" endY="60.0" startY="60.0" stroke="LIME" StackPane.alignment="CENTER"/>
+                <Circle fx:id="joyStickLeftHandle" fill="RED" radius="10.0" translateX="50.0" translateY="50.0"/>
+            </children>
+        </StackPane>
+
+        <StackPane fx:id="joyStickRightPane" alignment="TOP_LEFT" maxHeight="120.0" maxWidth="120.0" minHeight="120.0" minWidth="120.0"
+                   onMouseDragged="#handleJoystickMouseEvent" onMousePressed="#handleJoystickMouseEvent" onMouseReleased="#handleJoystickMouseEvent">
+            <children>
+                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#404040" height="120.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="3.0" width="120.0"/>
+                <Line endX="60.0" endY="120.0" startX="60.0" stroke="RED" StackPane.alignment="CENTER"/>
+                <Line endX="120.0" endY="60.0" startY="60.0" stroke="RED" StackPane.alignment="CENTER"/>
+                <Circle fx:id="joyStickRightHandle" fill="LIME" radius="10.0" translateX="50.0" translateY="50.0"/>
+            </children>
+        </StackPane>
+
+        <GridPane alignment="CENTER" hgap="4.0" vgap="4.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="34.0"/>
+                <ColumnConstraints minWidth="34.0"/>
+                <ColumnConstraints minWidth="34.0"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="28.0"/>
+                <RowConstraints minHeight="28.0"/>
+                <RowConstraints minHeight="28.0"/>
+            </rowConstraints>
+            <children>
+                <Button fx:id="btnY" onMouseExited="#handleGamePadButtonMouseEvent" onMousePressed="#handleGamePadButtonMouseEvent" onMouseReleased="#handleGamePadButtonMouseEvent" text="Y" GridPane.columnIndex="1" GridPane.halignment="CENTER"/>
+                <Button fx:id="btnX" onMouseExited="#handleGamePadButtonMouseEvent" onMousePressed="#handleGamePadButtonMouseEvent" onMouseReleased="#handleGamePadButtonMouseEvent" text="X" GridPane.rowIndex="1" GridPane.halignment="CENTER"/>
+                <Button fx:id="btnB" onMouseExited="#handleGamePadButtonMouseEvent" onMousePressed="#handleGamePadButtonMouseEvent" onMouseReleased="#handleGamePadButtonMouseEvent" text="B" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.halignment="CENTER"/>
+                <Button fx:id="btnA" onMouseExited="#handleGamePadButtonMouseEvent" onMousePressed="#handleGamePadButtonMouseEvent" onMouseReleased="#handleGamePadButtonMouseEvent" text="A" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.halignment="CENTER"/>
+            </children>
+        </GridPane>
+
+        <VBox alignment="CENTER" spacing="6.0">
+            <children>
+                <Button fx:id="btnRB" onMouseExited="#handleGamePadButtonMouseEvent" onMousePressed="#handleGamePadButtonMouseEvent" onMouseReleased="#handleGamePadButtonMouseEvent" text="RB"/>
+                <Slider fx:id="sldRight" blockIncrement="0.01" max="1.0" maxHeight="65.0" onMouseReleased="#handleTriggerMouseEvent" orientation="VERTICAL"/>
+            </children>
+        </VBox>
+    </children>
+</HBox>
